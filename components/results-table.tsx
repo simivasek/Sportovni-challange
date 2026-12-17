@@ -93,6 +93,7 @@ export function ResultsTable() {
   const anyPlayed = rows.some((r) => r.played)
   const nextMatchIndex = getNextMatchIndex(rows)
   const nextMatch = nextMatchIndex >= 0 ? rows[nextMatchIndex] : null
+  const nothingPlanned = !nextMatch || !parseMatchDate(nextMatch.date) || parseMatchDate(nextMatch.date)!.getTime() < new Date().setHours(0, 0, 0, 0)
   const playedCount = rows.filter((r) => r.played).length
   const [lightboxImage, setLightboxImage] = useState<{ src: string; alt: string } | null>(null)
   const [showIntro, setShowIntro] = useState(true)
@@ -292,7 +293,7 @@ export function ResultsTable() {
       </ul>
 
       {/* Intro popup shown on page load with the next upcoming activity */}
-      {showIntro && nextMatch && (
+      {showIntro && nextMatch && !nothingPlanned && (
         <div
           role="dialog"
           aria-modal="true"
@@ -345,6 +346,31 @@ export function ResultsTable() {
                 Zobrazit celý přehled
               </button>
             </div>
+          </div>
+        </div>
+      )}
+
+      {showIntro && nothingPlanned && (
+        <div
+          role="dialog"
+          aria-modal="true"
+          aria-label="Nic naplánováno"
+          onClick={() => setShowIntro(false)}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 p-4"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="w-full max-w-sm rounded-2xl border border-emerald-500/40 bg-card p-6 text-center shadow-xl"
+          >
+            <h3 className="font-display text-2xl font-bold text-foreground">Lenoši!</h3>
+            <p className="mt-2 text-sm text-muted-foreground">Nemáte nic naplánované.</p>
+            <button
+              type="button"
+              onClick={() => setShowIntro(false)}
+              className="mt-4 w-full rounded-lg bg-emerald-500/10 py-2 text-sm font-semibold text-emerald-600 transition hover:bg-emerald-500/20"
+            >
+              Zobrazit celý přehled
+            </button>
           </div>
         </div>
       )}
