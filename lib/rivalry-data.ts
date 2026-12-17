@@ -54,7 +54,7 @@ export const matches: Match[] = [
   { sport: "Nohejbal", date: "09.03.2026", winner: "alex", score: "2:0", venue: "ATC Jeneč", notes: "Od 12:30", image: "/images/nohejbal.jpg" },
   { sport: "Bowling", date: "11.19.2026", winner: "sam", score: "2:1", venue: "Liberec", notes: "", image: "/images/bowling.jpg" },
   { sport: "Squash", date: "12.07.2026", winner: "alex", score: "3:0", venue: "Jeneč", notes: "" },
-  { sport: "Minigolf", date: "10.14.2026", winner: null, score: "", venue: "Horní Bezděkov", notes: "Od 13:00 https://adventuregolf.cz" },
+  { sport: "Minigolf", date: "", winner: null, score: "", venue: "Horní Bezděkov", notes: "Od 13:00 https://adventuregolf.cz" },
   { sport: "Karting", date: "", winner: null, score: "", venue: "", notes: "" },
   { sport: "Adventure golf", date: "", winner: null, score: "", venue: "", notes: "" },
   { sport: "Footgolf", date: "", winner: null, score: "", venue: "", notes: "" },
