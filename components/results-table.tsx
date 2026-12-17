@@ -162,7 +162,7 @@ export function ResultsTable() {
                 <tr
                   key={m.sport}
                   className={`border-b border-border align-top transition-colors last:border-0 hover:bg-secondary/50 ${
-                    i === nextMatchIndex ? "bg-emerald-500/10" : ""
+                    i === nextMatchIndex && !nothingPlanned ? "bg-emerald-500/10" : ""
                   }`}
                 >
                   <th
@@ -223,7 +223,7 @@ export function ResultsTable() {
           <li
             key={m.sport}
             className={`overflow-hidden rounded-xl border p-4 ${
-              i === nextMatchIndex
+              i === nextMatchIndex && !nothingPlanned
                 ? "border-emerald-500/40 bg-emerald-500/10"
                 : "border-border bg-card"
             }`}
